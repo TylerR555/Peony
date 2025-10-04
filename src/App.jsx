@@ -19,7 +19,7 @@ import { Suspense } from "react";
 import Loading from "./components/Loading";
 
 const Home = () => (
-  <>
+  <div style={{ marginLeft: '100px', marginRight: '100px', marginBottom: '100px' }}>
     <section className="padding-t">
       <Hero />
     </section>
@@ -41,7 +41,7 @@ const Home = () => (
     <section className="w-full py-16 padding-x sm:py-32" style={{ backgroundColor: '#ecffe7' }}>
       <Subscribe />
     </section>
-  </>
+  </div>
 );
 
 const Products = () => (

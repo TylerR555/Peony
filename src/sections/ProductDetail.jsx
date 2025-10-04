@@ -9,6 +9,7 @@ const ProductDetail = () => {
   const navigate = useNavigate();
   const product = products.find((p) => p.name === decodeURIComponent(name));
   const [quantity, setQuantity] = useState(1);
+  const [selectedImage, setSelectedImage] = useState(0);
 
   if (!product) {
     return <div>Product not found</div>;
@@ -39,13 +40,13 @@ const ProductDetail = () => {
         <div className="flex items-center justify-center">
           <div className="relative w-full pt-[100%] my-8 overflow-hidden rounded-lg shadow-lg">
             <img
-              src={product.imgURL && product.imgURL[selectedImage]}
+              src={Array.isArray(product.imgURL) ? product.imgURL[selectedImage] : product.imgURL}
               alt={product.name}
               className="absolute inset-0 object-cover w-full h-full"
             />
           </div>
           <div className="flex space-x-2 mt-4">
-            {(product.imgURL || []).map((img, index) => (
+            {Array.isArray(product.imgURL) && product.imgURL.map((img, index) => (
               <button
                 key={index}
                 onClick={() => setSelectedImage(index)}

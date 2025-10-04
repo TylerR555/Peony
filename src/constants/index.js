@@ -72,8 +72,8 @@ import {
 } from "../assets/images";
 
 export const navLinks = [
-  { href: "/about-us", label: "About Us" },
   { href: "/products", label: "Products" },
+  { href: "/about-us", label: "About Us" },
   { href: "/contact-us", label: "Contact Us" },
 ];
 
@@ -438,7 +438,7 @@ export const products = [
     name: "Clip 48",
     price: "200",
     featured: false,
-  },
+  }
 ];
 
 export const services = [
